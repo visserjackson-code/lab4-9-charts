@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang=
+"en">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>eCharts</title>
+<script
+src="https://cdn.jsdelivr.net/npm/echarts@5.4.1/dist/echarts.min.js"></script>
+</head>
+<body>
+<!-- Prepare a DOM with a defined width and height for ECharts -->
+<div id="main" style="width: 900px;height:600px;"></div>
+<script type="text/javascript">
+// Specify the configuration items and data for the chart
+let options = {
+title: { text: 'Fake Store Categories' },
+xAxis: {
+data: ["Men's Clothing", "Women's Clothing", 'Jewelery', 'Electronics']
+},
+yAxis: {},
+series: [{
+name: '# products',
+type: 'bar',
+data: [0, 0, 0, 0]
+}]
+};
+
+fetch('https://fakestoreapi.com/products')
+.then((response) => response.json())
+.then((json) => {
+console.log(json);
+json.forEach(product => { 
+        switch (product.category) {
+            case "men's clothing":
+                options.series[0].data[0] += 1;
+                break;
+            case "women's clothing":
+                options.series[0].data[1] += 1;
+                break;
+            case "jewelery":
+                options.series[0].data[2] += 1;
+                break;
+            case "electronics":
+                options.series[0].data[3] += 1;
+                break;
+
+            default:
+                break;  
+        }
+});
+    
+}).finally( () => { myChart.setOption(options);;
+// use this JSON to find and set correct option data for the chart
+})
+// Initialize the echarts instance based on the prepared div
+let myChart = echarts.init(document.getElementById('main'));
+</script>
+</body>
+</html>
